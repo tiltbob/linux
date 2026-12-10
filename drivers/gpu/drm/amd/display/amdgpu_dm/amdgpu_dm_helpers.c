@@ -140,16 +140,17 @@ STATIC_IFN_KUNIT void apply_edid_quirks(struct dc_link *link, struct edid *edid,
 		}
 		break;
 	/*
-	 * Workaround for the HP ZBook Ultra G1a 14 OLED panel, which now and
-	 * then reports channel equalization done at pre-emphasis level 1.
-	 * The link then runs with symbol errors and the screen flickers until
-	 * the next link training. Do not train this panel below level 2.
+	 * Workaround for the HP ZBook Ultra G1a 14 OLED panel, which at HBR3
+	 * now and then reports channel equalization done at pre-emphasis
+	 * level 1. The link then runs with symbol errors and the screen
+	 * flickers until the next link training. Do not train this panel
+	 * below level 2 at HBR3. At HBR2 level 1 is where it normally settles.
 	 */
 	case drm_edid_encode_panel_id('S', 'D', 'C', 0x41B3):
 		if (dc_is_embedded_signal(link->connector_signal)) {
-			drm_dbg_driver(dev, "Min DP pre-emphasis level 2 on panel id %X\n",
+			drm_dbg_driver(dev, "Min DP pre-emphasis level 2 at HBR3 on panel id %X\n",
 				       panel_id);
-			link->min_dp_pre_emphasis = PRE_EMPHASIS_LEVEL2;
+			link->hbr3_min_pre_emphasis = PRE_EMPHASIS_LEVEL2;
 		}
 		break;
 	/* Workaround for monitors that get corrupted by the PHY SSC reduction */

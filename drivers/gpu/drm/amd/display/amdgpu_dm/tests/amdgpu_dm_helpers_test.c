@@ -221,7 +221,7 @@ static void dm_test_apply_edid_quirks_skip_phy_ssc(struct kunit *test)
 }
 
 /**
- * dm_test_apply_edid_quirks_min_pre_emphasis - Test SDC 0x41B3 pre-emphasis quirk
+ * dm_test_apply_edid_quirks_min_pre_emphasis - Test SDC 0x41B3 HBR3 pre-emphasis quirk
  * @test: The KUnit test context
  */
 static void dm_test_apply_edid_quirks_min_pre_emphasis(struct kunit *test)
@@ -233,11 +233,11 @@ static void dm_test_apply_edid_quirks_min_pre_emphasis(struct kunit *test)
 
 	link->connector_signal = SIGNAL_TYPE_DISPLAY_PORT;
 	apply_edid_quirks(link, edid, &edid_caps);
-	KUNIT_EXPECT_EQ(test, link->min_dp_pre_emphasis, PRE_EMPHASIS_DISABLED);
+	KUNIT_EXPECT_EQ(test, link->hbr3_min_pre_emphasis, PRE_EMPHASIS_DISABLED);
 
 	link->connector_signal = SIGNAL_TYPE_EDP;
 	apply_edid_quirks(link, edid, &edid_caps);
-	KUNIT_EXPECT_EQ(test, link->min_dp_pre_emphasis, PRE_EMPHASIS_LEVEL2);
+	KUNIT_EXPECT_EQ(test, link->hbr3_min_pre_emphasis, PRE_EMPHASIS_LEVEL2);
 }
 
 /**
@@ -275,7 +275,7 @@ static void dm_test_apply_edid_quirks_unknown_noop(struct kunit *test)
 	KUNIT_EXPECT_FALSE(test, edid_caps.panel_patch.remove_sink_ext_caps);
 	KUNIT_EXPECT_FALSE(test, edid_caps.panel_patch.disable_colorimetry);
 	KUNIT_EXPECT_FALSE(test, link->wa_flags.skip_phy_ssc_reduction);
-	KUNIT_EXPECT_EQ(test, link->min_dp_pre_emphasis, PRE_EMPHASIS_DISABLED);
+	KUNIT_EXPECT_EQ(test, link->hbr3_min_pre_emphasis, PRE_EMPHASIS_DISABLED);
 }
 
 /**
